@@ -1,0 +1,222 @@
+{
+  "filename": "lunar-agent-log.json",
+  "project": {
+    "name": "Lunar — 星空共享记忆日记本",
+    "type": "Vite + React single-page app",
+    "summary": "A shared starry-memory journal where users release memories as stars, watch the moon progress through a natural month, and receive an AI-generated monthly timeline summary at full moon."
+  },
+  "agent": {
+    "tooling": [
+      "Codex/AI coding assistant",
+      "Vite",
+      "React",
+      "Zustand",
+      "Supabase",
+      "DeepSeek API"
+    ],
+    "role": "Full-stack implementation assistant"
+  },
+  "privacy_note": "No API keys, Supabase anon key, or private secrets are included in this log.",
+  "timeline": [
+    {
+      "phase": "Project initialization",
+      "actions": [
+        "Inspected the workspace and confirmed it was an empty directory rather than an existing git repository.",
+        "Initialized a Vite + React project for Lunar.",
+        "Created package.json, index.html, vite.config.js, .gitignore, .env.example, README.md, and src/ project structure.",
+        "Implemented base libraries for Supabase integration and AI summary integration.",
+        "Added Zustand store for memory state management."
+      ],
+      "files_created_or_modified": [
+        "package.json",
+        "index.html",
+        "vite.config.js",
+        ".gitignore",
+        ".env.example",
+        "README.md",
+        "src/main.jsx",
+        "src/App.jsx",
+        "src/store/useMemoryStore.js",
+        "src/lib/supabase.js",
+        "src/lib/anthropic.js"
+      ],
+      "validation": [
+        "npm install completed.",
+        "npm run build passed."
+      ]
+    },
+    {
+      "phase": "Core memory sky implementation",
+      "actions": [
+        "Built the main starry-sky canvas interaction layer.",
+        "Implemented memory creation flow: text/image input, meteor animation, star placement, and persistent storage through Supabase.",
+        "Implemented star clicking to reopen saved memories.",
+        "Added modal UI for viewing memory content and images.",
+        "Added constellation labels and pixel-style visual elements."
+      ],
+      "files_created_or_modified": [
+        "src/components/SkyCanvas.jsx",
+        "src/components/MemoryInput.jsx",
+        "src/components/MemoryCardModal.jsx",
+        "src/components/ConstellationLabels.jsx",
+        "src/components/Header.jsx",
+        "src/components/PixelClouds.jsx",
+        "src/styles.css",
+        "src/utils/starLayout.js",
+        "src/utils/date.js"
+      ],
+      "validation": [
+        "Production build passed.",
+        "Local Vite development server launched successfully."
+      ]
+    },
+    {
+      "phase": "Supabase configuration and debugging",
+      "actions": [
+        "Diagnosed missing Supabase environment variables caused by a misspelled .env.local filename.",
+        "Renamed .env.lcoal to .env.local so Vite could load VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.",
+        "Diagnosed an invalid Supabase URL containing an extra '.sup'.",
+        "Confirmed the corrected Supabase project URL resolved successfully.",
+        "Confirmed Supabase REST access returned status 200 and the memories table was readable.",
+        "Explained RLS policy requirements for public read and public insert on the memories table.",
+        "Explained separate Storage RLS requirements for uploading to the memory-images bucket."
+      ],
+      "files_created_or_modified": [
+        ".env.local"
+      ],
+      "validation": [
+        "Supabase REST test returned status 200 after URL correction.",
+        "memories table query returned an empty array, confirming table access."
+      ],
+      "notes": [
+        "The log intentionally omits all secret values."
+      ]
+    },
+    {
+      "phase": "Moon logic correction",
+      "actions": [
+        "Changed the product logic so star count no longer controls the moon phase.",
+        "Implemented natural-month moon phase progression.",
+        "Changed AI Summary logic from 'every 12 stars' to monthly review logic.",
+        "Updated UI copy from star-count progress to natural-month progress.",
+        "Added month-cycle utilities for days elapsed, days remaining, and full-moon state."
+      ],
+      "files_created_or_modified": [
+        "src/utils/monthCycle.js",
+        "src/App.jsx",
+        "src/components/Moon.jsx",
+        "src/components/MoonSummaryPanel.jsx",
+        "src/store/useMemoryStore.js",
+        "src/lib/anthropic.js",
+        "README.md"
+      ],
+      "validation": [
+        "npm run build passed.",
+        "Vite server restarted successfully."
+      ]
+    },
+    {
+      "phase": "Visual asset replacement",
+      "actions": [
+        "Replaced the CSS-generated moon with the provided moon-cutout image.",
+        "Kept the moon phase dark-side mask and glow effects while using the image as the moon surface.",
+        "Cropped the provided cloud image into a transparent cloud-bank asset.",
+        "Replaced the original pixel-cloud CSS blocks with the cropped cloud image."
+      ],
+      "files_created_or_modified": [
+        "src/assets/moon-cutout.png",
+        "src/assets/cloud-bank.png",
+        "src/components/Moon.jsx",
+        "src/components/PixelClouds.jsx",
+        "src/styles.css"
+      ],
+      "validation": [
+        "npm run build passed.",
+        "Frontend restarted on http://127.0.0.1:5174/."
+      ]
+    },
+    {
+      "phase": "Star placement collision fix",
+      "actions": [
+        "Added a moon protection zone to the star layout algorithm.",
+        "Prevented newly generated stars from landing on top of the moon or its click area.",
+        "Preserved existing database star positions without silently rewriting old user data."
+      ],
+      "files_created_or_modified": [
+        "src/utils/starLayout.js"
+      ],
+      "validation": [
+        "npm run build passed."
+      ]
+    },
+    {
+      "phase": "AI Summary redesign",
+      "actions": [
+        "Clarified that AI Summary should only be available after the natural full moon condition is reached.",
+        "Changed the moon interaction so the AI Summary is opened by right-clicking the moon after full moon.",
+        "Added a demo acceleration parameter for hackathon presentation: ?moonDemo=30 compresses one month into 30 seconds.",
+        "Designed the AI Summary panel as a monthly memory timeline.",
+        "Added support for chronological daily logs such as 'on this day, you did...' based on saved memories.",
+        "Removed extra dark-box appearance around the moon so the dark moon mask only covers the moon shape."
+      ],
+      "files_created_or_modified": [
+        "src/utils/monthCycle.js",
+        "src/components/Moon.jsx",
+        "src/components/MoonSummaryPanel.jsx",
+        "src/App.jsx",
+        "src/lib/anthropic.js",
+        "src/styles.css"
+      ],
+      "validation": [
+        "npm run build passed.",
+        "Vite restarted on port 5174."
+      ]
+    },
+    {
+      "phase": "DeepSeek API integration",
+      "actions": [
+        "Checked .env.local structure without printing any API key.",
+        "Added a unified AI provider layer so the app can choose DeepSeek or Anthropic through VITE_AI_PROVIDER.",
+        "Created DeepSeek chat-completions integration.",
+        "Confirmed DeepSeek CORS preflight passed for the local demo origin.",
+        "Confirmed DeepSeek API returned HTTP 200 with the configured model.",
+        "Disabled thinking mode for more stable demo output and increased output budget for monthly summaries.",
+        "Updated README and .env.example with DeepSeek configuration."
+      ],
+      "files_created_or_modified": [
+        "src/lib/deepseek.js",
+        "src/lib/aiSummary.js",
+        "src/lib/memoryDigest.js",
+        "src/lib/anthropic.js",
+        "src/App.jsx",
+        ".env.example",
+        "README.md"
+      ],
+      "validation": [
+        "DeepSeek minimal API test returned status 200.",
+        "npm run build passed.",
+        "Frontend restarted on http://127.0.0.1:5174/."
+      ],
+      "security_note": "For the hackathon demo, the frontend directly calls DeepSeek using a VITE_ environment variable. For production, this should be moved behind a backend or Supabase Edge Function so the API key is not exposed in the browser."
+    }
+  ],
+  "final_state": {
+    "local_url": "http://127.0.0.1:5174/",
+    "demo_url": "http://127.0.0.1:5174/?moonDemo=30",
+    "implemented_features": [
+      "Memory release as meteor and star",
+      "Star click to revisit memories",
+      "Text and image memory support",
+      "Supabase persistence",
+      "Natural-month moon phase",
+      "Full-moon-only AI Summary",
+      "Right-click moon interaction for AI Summary",
+      "AI-generated monthly timeline logs",
+      "DeepSeek provider integration",
+      "Moon and cloud custom assets",
+      "Star placement avoiding moon collision"
+    ],
+    "build_status": "npm run build passed",
+    "audit_status": "npm audit --omit=dev found 0 vulnerabilities after Vite upgrade"
+  }
+}

@@ -1,0 +1,645 @@
+:root {
+  color: #e8dfc8;
+  background: #0b0d2e;
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+/* ---------- lang toggle ---------- */
+.lang-toggle {
+  margin-left: auto;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgba(232, 223, 200, 0.22);
+  border-radius: 6px;
+  background: rgba(232, 223, 200, 0.07);
+  color: rgba(232, 223, 200, 0.75);
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.lang-toggle:hover {
+  border-color: rgba(255, 228, 161, 0.5);
+  background: rgba(255, 228, 161, 0.1);
+  color: #ffe4a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.lunar-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 86%, rgba(107, 76, 122, 0.65), transparent 28%),
+    linear-gradient(180deg, #0b0d2e 0%, #1a1b4b 58%, #3d2b5a 100%);
+}
+
+.lunar-shell::before {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0.42;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 12px 12px;
+  mix-blend-mode: screen;
+}
+
+.sky-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  touch-action: none;
+}
+
+.app-header {
+  position: fixed;
+  top: 28px;
+  left: 30px;
+  right: 30px;
+  z-index: 5;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: #e8dfc8;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  background:
+    linear-gradient(90deg, transparent 0 34%, #e8dfc8 34% 66%, transparent 66%),
+    linear-gradient(transparent 0 34%, #e8dfc8 34% 66%, transparent 66%);
+  image-rendering: pixelated;
+  box-shadow: 0 0 20px rgba(255, 228, 161, 0.55);
+}
+
+.app-header p,
+.app-header span {
+  margin: 0;
+}
+
+.app-header p {
+  font-family: 'Press Start 2P', 'VT323', monospace;
+  font-size: 15px;
+}
+
+.app-header span {
+  display: block;
+  margin-top: 5px;
+  color: rgba(232, 223, 200, 0.56);
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+.config-banner {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  z-index: 7;
+  max-width: min(420px, calc(100vw - 56px));
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 228, 161, 0.28);
+  border-radius: 8px;
+  background: rgba(11, 13, 46, 0.86);
+  color: #ffe4a1;
+  font-size: 13px;
+  line-height: 1.55;
+  backdrop-filter: blur(12px);
+}
+
+
+.moon-stage {
+  position: fixed;
+  top: 8vh;
+  left: 50%;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  transform: translateX(-50%);
+}
+
+.moon-count {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #e8dfc8;
+  font-family: 'Press Start 2P', 'VT323', monospace;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255, 228, 161, 0.25);
+}
+
+.moon-count span {
+  font-size: clamp(10px, 1.4vw, 14px);
+}
+
+.moon-count strong {
+  color: #ffe4a1;
+  font-size: clamp(22px, 4vw, 42px);
+  line-height: 1;
+}
+
+.moon-count small {
+  color: rgba(232, 223, 200, 0.5);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+
+.moon {
+  position: relative;
+  width: clamp(150px, 30vw, 310px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 36px rgba(232, 223, 200, 0.16);
+  line-height: 0;
+}
+
+.moon-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+  filter: saturate(0.98) contrast(1.04) drop-shadow(0 0 18px rgba(232, 223, 200, 0.18));
+}
+
+.moon-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.moon-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 48px rgba(255, 228, 161, 0.2);
+}
+
+.moon-button:focus-visible {
+  outline: 2px solid #ffe4a1;
+  outline-offset: 8px;
+}
+
+.moon-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.82), #0a0a0a 38%),
+    #0a0a0a;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+  transition: width 520ms ease;
+}
+
+.moon-stage--celebrate .moon {
+  animation: fullMoonPulse 2s ease-out;
+}
+
+/* ---------- atmospheric horizon ---------- */
+.sky-horizon {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 320px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 10% 105%, rgba(110, 60, 160, 0.55), transparent 68%),
+    radial-gradient(ellipse 50% 45% at 88% 108%, rgba(80, 45, 140, 0.5), transparent 65%),
+    radial-gradient(ellipse 75% 50% at 50% 112%, rgba(55, 35, 100, 0.4), transparent 65%),
+    linear-gradient(to top, rgba(12, 8, 38, 0.7) 0%, rgba(20, 12, 55, 0.3) 40%, transparent 100%);
+}
+
+/* ---------- writing-tip chips ---------- */
+.tip-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 0 4px 10px;
+  animation: tipsIn 180ms ease-out;
+}
+
+.tip-icon {
+  color: rgba(255, 228, 161, 0.55);
+  flex-shrink: 0;
+}
+
+.tip-chip {
+  padding: 5px 13px;
+  border: 1px solid rgba(232, 223, 200, 0.18);
+  border-radius: 20px;
+  background: rgba(232, 223, 200, 0.06);
+  color: rgba(232, 223, 200, 0.68);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+.tip-chip:hover {
+  border-color: rgba(255, 228, 161, 0.5);
+  background: rgba(255, 228, 161, 0.1);
+  color: #ffe4a1;
+  transform: translateY(-1px);
+}
+
+@keyframes tipsIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.memory-input {
+  position: fixed;
+  right: 50%;
+  bottom: 40px;
+  z-index: 8;
+  width: min(660px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid rgba(232, 223, 200, 0.12);
+  border-radius: 16px;
+  background: rgba(11, 13, 46, 0.82);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+  transform: translateX(50%);
+  backdrop-filter: blur(18px);
+}
+
+.memory-input-row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.memory-input input[type='text'],
+.memory-input-row input {
+  min-width: 0;
+  height: 42px;
+  border: 1px solid rgba(232, 223, 200, 0.1);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(232, 223, 200, 0.06);
+  color: #e8dfc8;
+  padding: 0 13px;
+}
+
+.memory-input-row input::placeholder {
+  color: rgba(232, 223, 200, 0.48);
+}
+
+.icon-button,
+.send-button,
+.modal-close {
+  border: 1px solid rgba(232, 223, 200, 0.14);
+  border-radius: 8px;
+  background: rgba(232, 223, 200, 0.08);
+  color: #e8dfc8;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.icon-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+}
+
+.send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 42px;
+  gap: 8px;
+  padding: 0 15px;
+  color: #0b0d2e;
+  background: #ffe4a1;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+}
+
+.icon-button:hover,
+.modal-close:hover {
+  border-color: rgba(255, 228, 161, 0.45);
+  background: rgba(255, 228, 161, 0.12);
+  transform: translateY(-1px);
+}
+
+.send-button:hover {
+  transform: translateY(-1px);
+}
+
+.send-button:disabled,
+.memory-input input:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.image-preview {
+  position: relative;
+  width: 108px;
+  margin-bottom: 10px;
+}
+
+.image-preview img {
+  display: block;
+  width: 108px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid rgba(232, 223, 200, 0.16);
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+
+.image-preview button {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ffe4a1;
+  color: #0b0d2e;
+}
+
+.form-error {
+  margin: 8px 0 0;
+  color: #ffe4a1;
+  font-size: 13px;
+}
+
+.modal-backdrop,
+.summary-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 5, 22, 0.42);
+  backdrop-filter: blur(5px);
+}
+
+.memory-card,
+.summary-panel {
+  position: relative;
+  width: min(420px, calc(100vw - 34px));
+  max-height: min(76vh, 720px);
+  overflow: auto;
+  border: 1px solid rgba(232, 223, 200, 0.13);
+  border-radius: 20px;
+  background: rgba(11, 13, 46, 0.92);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 228, 161, 0.04);
+  animation: modalIn 200ms ease-out;
+}
+
+.memory-card {
+  padding: 20px;
+  transform-origin: center;
+}
+
+.summary-panel {
+  width: min(560px, calc(100vw - 34px));
+  padding: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+}
+
+.memory-photo {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: cover;
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+
+.memory-text {
+  margin: 18px 0 14px;
+  color: #e8dfc8;
+  font-size: 16px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.memory-date {
+  display: block;
+  color: rgba(232, 223, 200, 0.52);
+  font-family: 'Press Start 2P', 'VT323', monospace;
+  font-size: 11px;
+  text-align: right;
+}
+
+.summary-panel h2 {
+  max-width: calc(100% - 42px);
+  margin: 0 0 18px;
+  color: #ffe4a1;
+  font-family: 'Press Start 2P', 'VT323', monospace;
+  font-size: clamp(13px, 2vw, 18px);
+  line-height: 1.8;
+}
+
+.summary-body {
+  min-height: 96px;
+  padding: 16px;
+  border: 1px solid rgba(232, 223, 200, 0.1);
+  border-radius: 12px;
+  background: rgba(232, 223, 200, 0.05);
+}
+
+.summary-loading,
+.summary-error,
+.summary-text {
+  margin: 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.summary-loading {
+  color: rgba(232, 223, 200, 0.66);
+}
+
+.summary-error {
+  color: #ffe4a1;
+}
+
+.summary-timeline {
+  display: grid;
+  gap: 0;
+  margin: 18px 0 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+  border-left: 1px solid rgba(255, 228, 161, 0.22);
+}
+
+.summary-timeline li {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 0 0 16px 18px;
+}
+
+.summary-timeline li::before {
+  position: absolute;
+  top: 4px;
+  left: -19px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #ffe4a1;
+  background: #0b0d2e;
+  content: '';
+  box-shadow: 0 0 12px rgba(255, 228, 161, 0.35);
+}
+
+.summary-timeline time {
+  color: rgba(232, 223, 200, 0.5);
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+}
+
+.summary-timeline p {
+  margin: 0;
+  color: rgba(232, 223, 200, 0.82);
+  line-height: 1.65;
+}
+
+.summary-timeline img {
+  width: 86px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid rgba(232, 223, 200, 0.12);
+  border-radius: 8px;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fullMoonPulse {
+  0% {
+    box-shadow: 0 0 36px rgba(232, 223, 200, 0.16);
+  }
+
+  45% {
+    box-shadow: 0 0 60px 20px rgba(255, 228, 161, 0.3);
+  }
+
+  100% {
+    box-shadow: 0 0 36px rgba(232, 223, 200, 0.16);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    overflow: hidden auto;
+  }
+
+  .app-header {
+    top: 18px;
+    left: 18px;
+  }
+
+  .config-banner {
+    top: 76px;
+    right: 16px;
+    left: 16px;
+  }
+
+  .moon-stage {
+    top: 12vh;
+  }
+
+  .memory-input {
+    bottom: 18px;
+  }
+
+  .memory-input-row {
+    grid-template-columns: 42px 1fr 48px;
+  }
+
+  .send-button {
+    min-width: 48px;
+    padding: 0;
+  }
+
+  .send-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+.summary-timeline li {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
